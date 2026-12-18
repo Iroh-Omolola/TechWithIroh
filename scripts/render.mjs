@@ -12,6 +12,7 @@
  *   {{episodeCount}}         → total number of episodes
  *   {{latestId}}             → id of the newest episode (for play buttons)
  *   {{courtroomId}}          → id of the first Tech Courtroom episode
+ *   {{calendarUrl}}          → "add to Google Calendar" link for the live show
  *   {{latestTitle}}          → title of the newest episode
  *   {{latestThumbSmall}}     → small thumbnail of the newest episode
  *   {{latestThumb}}          → large thumbnail of the newest video episode
@@ -178,6 +179,15 @@ function renderPlayerData(episodes) {
   return `<script type="application/json" id="episode-data">${json}</script>`;
 }
 
+// All-day event, so the end date is the day after. Every calendar link on the site uses this.
+const CALENDAR_URL = `https://calendar.google.com/calendar/render?${new URLSearchParams({
+  action: 'TEMPLATE',
+  text: 'Tech with Iroh — Live in Lagos',
+  dates: '20270417/20270418',
+  location: 'Lagos, Nigeria',
+  details: 'The first-ever live edition of Tech with Iroh. https://techwithiroh.com/live',
+})}`;
+
 export function render(html) {
   const content = JSON.parse(readFileSync(CONTENT, 'utf8'));
   const { episodes, clips } = content;
@@ -199,6 +209,7 @@ export function render(html) {
     .replaceAll('{{episodeCount}}', String(episodes.length))
     .replaceAll('{{extraCount}}', String(extra))
     .replaceAll('{{latestId}}', episodes[0]?.id ?? '')
+    .replaceAll('{{calendarUrl}}', () => esc(CALENDAR_URL))
     .replaceAll('{{latestTitle}}', () => esc(episodes[0]?.title))
     .replaceAll('{{latestThumbSmall}}', () => esc(episodes[0]?.thumb))
     .replaceAll('{{latestThumb}}', latestVideo ? latestVideo.thumbLarge || latestVideo.thumb : '')
