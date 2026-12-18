@@ -7,10 +7,13 @@
 .faq__q i { font-style: normal; color: var(--accent); font-size: 18px; font-weight: 400; transition: transform .25s; flex-shrink: 0; }
 .faq__q[aria-expanded="true"] i { transform: rotate(45deg); }
 
-.faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+/* visibility keeps links in closed answers out of the tab order */
+.faq__a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility 0s .3s; }
 .faq__a > div { overflow: hidden; }
 .faq__a p { color: var(--muted); font-size: 13.5px; padding-bottom: 18px; max-width: 560px; }
-.faq__q[aria-expanded="true"] + .faq__a { grid-template-rows: 1fr; }
+.faq__a a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+/* the button sits inside an <h3>, so match from the shared item */
+.faq__item:has(.faq__q[aria-expanded="true"]) .faq__a { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s ease, visibility 0s; }
 
 @media (max-width: 960px) {
   .faq__grid { grid-template-columns: 1fr; gap: 28px; }
